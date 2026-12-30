@@ -15,11 +15,12 @@
 
 ## 3. Bài giảng
 
-Lecture 05 – Two-Phase Commit (2PC) Simulator.
+Lecture 05 – Transaction Management, Concurrency Control, Recovery & Fault Tolerance.
 
-## 4. Chương sách
+## 4. Chương sách và phần/slide liên quan
 
-PDF đề bài giữa kỳ không ghi số chương sách cụ thể cho từng lab (chỉ ghi Lecture 05). Tài liệu tham khảo: Tanenbaum & van Steen – _Distributed Systems_, phần về Coordination / Atomic Transactions (2PC).
+- **Sách:** Tanenbaum & van Steen – **Chương 8** (Fault Tolerance).
+- **Phần / Slide liên quan:** Module 3 & 4 (Slides 17–34: Distributed Commit Protocols & Recovery/WAL) và Module 5 (Slides 35–40: Lab).
 
 ## 5. Chủ đề kiến thức
 
