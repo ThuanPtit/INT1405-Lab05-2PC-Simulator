@@ -1,0 +1,164 @@
+[P1] Server đang lắng nghe tại 127.0.0.1:5200 (WAL: participant1.wal)
+[P2] Server đang lắng nghe tại 127.0.0.1:5201 (WAL: participant2.wal)
+[P3] Server đang lắng nghe tại 127.0.0.1:5202 (WAL: participant3.wal)
+[COORD] Server lắng nghe client tại 127.0.0.1:5100
+[COORD] Tx 101 Started >> Log START_2PC
+[COORD] Đã kết nối tới P1 tại 127.0.0.1:5200
+[COORD] Đã kết nối tới P2 tại 127.0.0.1:5201
+[COORD] Đã kết nối tới P3 tại 127.0.0.1:5202
+[COORD] Multicast VOTE_REQUEST
+[P1] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P1
+[P2] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P2
+[P3] Lock Conflict! -> Log VOTE_ABORT -> Reply VOTE_ABORT
+[COORD] Recv VOTE_ABORT from P3 (lock conflict)
+[COORD] Recv VOTE_ABORT from P3 -> Log GLOBAL_ABORT
+[COORD] Multicast GLOBAL_ABORT
+[P1] Recv GLOBAL_ABORT -> Rollback -> Reply ACK
+[COORD] Recv ACK from P1
+[COORD] Gửi lại GLOBAL_ABORT cho P2 (chưa nhận ACK)
+[COORD] Gửi lại GLOBAL_ABORT cho P3 (chưa nhận ACK)
+[P3] Recv GLOBAL_ABORT -> Rollback -> Reply ACK
+[P3] Recv GLOBAL_ABORT (lặp) -> đã ở trạng thái ABORT -> Reply ACK
+[P2] Recv GLOBAL_ABORT -> Rollback -> Reply ACK
+[P2] Recv GLOBAL_ABORT (lặp) -> đã ở trạng thái ABORT -> Reply ACK
+[COORD] Recv ACK from P3
+[COORD] Recv ACK from P2
+[COORD] Recv ACK from P2 (lặp)
+[COORD] Recv ACK from P3 (lặp)
+[SYSTEM] Tx 101 Aborted Cleanly.
+[P1] Server đang lắng nghe tại 127.0.0.1:5210 (WAL: participant1.wal)
+[P2] Server đang lắng nghe tại 127.0.0.1:5211 (WAL: participant2.wal)
+[P3] Server đang lắng nghe tại 127.0.0.1:5212 (WAL: participant3.wal)
+[COORD] Server lắng nghe client tại 127.0.0.1:5110
+[COORD] Tx 102 Started >> Log START_2PC
+[COORD] Đã kết nối tới P1 tại 127.0.0.1:5210
+[COORD] Đã kết nối tới P2 tại 127.0.0.1:5211
+[COORD] Đã kết nối tới P3 tại 127.0.0.1:5212
+[COORD] Multicast VOTE_REQUEST
+[P1] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P1
+[P2] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P2
+[P3] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P3
+[COORD] Recv VOTE_COMMIT from tất cả -> Log GLOBAL_COMMIT
+[COORD] Multicast GLOBAL_COMMIT
+[P3] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[COORD] Recv ACK from P3
+[COORD] Gửi lại GLOBAL_COMMIT cho P1 (chưa nhận ACK)
+[COORD] Gửi lại GLOBAL_COMMIT cho P2 (chưa nhận ACK)
+[P1] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[COORD] Recv ACK from P1
+[COORD] Gửi lại GLOBAL_COMMIT cho P2 (chưa nhận ACK)
+[P2] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[P2] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
+[P1] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
+[COORD] Recv ACK from P2
+[COORD] Recv ACK from P1 (lặp)
+[COORD] Recv ACK from P2 (lặp)
+[P2] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
+[COORD] Recv ACK from P2 (lặp)
+[SYSTEM] Tx 102 Committed Cleanly.
+[P1] Server đang lắng nghe tại 127.0.0.1:5220 (WAL: participant1.wal)
+[P2] Server đang lắng nghe tại 127.0.0.1:5221 (WAL: participant2.wal)
+[P3] Server đang lắng nghe tại 127.0.0.1:5222 (WAL: participant3.wal)
+[COORD] Server lắng nghe client tại 127.0.0.1:5120
+[COORD] Tx 103 Started >> Log START_2PC
+[COORD] Đã kết nối tới P1 tại 127.0.0.1:5220
+[COORD] Đã kết nối tới P2 tại 127.0.0.1:5221
+[COORD] Đã kết nối tới P3 tại 127.0.0.1:5222
+[COORD] Multicast VOTE_REQUEST
+[P1] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P1
+[P2] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[P2] *** MÔ PHỎNG CRASH sau VOTE_COMMIT (Tx 103) — tiến trình thoát đột ngột ***
+[COORD] Recv VOTE_COMMIT from P2
+[COORD] Mất kết nối tới P2
+[P3] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P3
+[COORD] Recv VOTE_COMMIT from tất cả -> Log GLOBAL_COMMIT
+[COORD] Multicast GLOBAL_COMMIT
+[P1] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[COORD] Recv ACK from P1
+[P2] RECOVERY: Tx 103 in-doubt (đã VOTE_COMMIT, chưa có quyết định) → sẽ hỏi lại coordinator
+[P2] Server đang lắng nghe tại 127.0.0.1:5221 (WAL: participant2.wal)
+[P2] Tx 103 in-doubt → gửi QUERY_DECISION hỏi coordinator
+[P2] Tx 103 in-doubt → gửi QUERY_DECISION hỏi coordinator
+[COORD] Kết nối lại P2 thành công
+[COORD] P2 hỏi lại quyết định Tx 103 → trả lời GLOBAL_COMMIT
+[P3] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[COORD] Recv ACK from P3
+[COORD] Gửi lại GLOBAL_COMMIT cho P2 (chưa nhận ACK)
+[P2] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[P2] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
+[P2] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
+[COORD] Recv ACK from P2
+[COORD] Recv ACK from P2 (lặp)
+[COORD] Recv ACK from P2 (lặp)
+[SYSTEM] Tx 103 Committed Cleanly.
+[P1] Server đang lắng nghe tại 127.0.0.1:5230 (WAL: participant1.wal)
+[P2] Server đang lắng nghe tại 127.0.0.1:5231 (WAL: participant2.wal)
+[P3] Server đang lắng nghe tại 127.0.0.1:5232 (WAL: participant3.wal)
+[COORD] Server lắng nghe client tại 127.0.0.1:5130
+[COORD] Tx 104 Started >> Log START_2PC
+[COORD] Đã kết nối tới P1 tại 127.0.0.1:5230
+[COORD] Đã kết nối tới P2 tại 127.0.0.1:5231
+[COORD] Đã kết nối tới P3 tại 127.0.0.1:5232
+[COORD] Multicast VOTE_REQUEST
+[P1] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P1
+[P2] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P2
+[P3] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P3
+[COORD] Recv VOTE_COMMIT from tất cả -> Log GLOBAL_COMMIT
+[COORD] *** MÔ PHỎNG CRASH sau khi ghi GLOBAL_COMMIT vào WAL, TRƯỚC khi multicast ***
+[COORD] RECOVERY: Tx 104 đã quyết định GLOBAL_COMMIT nhưng chưa hoàn tất → gửi lại quyết định cho các participant
+[COORD] Server lắng nghe client tại 127.0.0.1:5130
+[COORD] Kết nối lại P1 thành công
+[P1] Tx 104 in-doubt → gửi QUERY_DECISION hỏi coordinator
+[COORD] P1 hỏi lại quyết định Tx 104 → trả lời GLOBAL_COMMIT
+[P2] Tx 104 in-doubt → gửi QUERY_DECISION hỏi coordinator
+[P1] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[P1] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
+[COORD] Recv ACK from P1
+[COORD] Recv ACK from P1 (lặp)
+[COORD] Kết nối lại P2 thành công
+[COORD] P2 hỏi lại quyết định Tx 104 → trả lời GLOBAL_COMMIT
+[P3] Tx 104 in-doubt → gửi QUERY_DECISION hỏi coordinator
+[P2] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[P2] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
+[COORD] Recv ACK from P2
+[COORD] Recv ACK from P2 (lặp)
+[COORD] Kết nối lại P3 thành công
+[COORD] P3 hỏi lại quyết định Tx 104 → trả lời GLOBAL_COMMIT
+[P3] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[P3] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
+[COORD] Recv ACK from P3
+[COORD] Recv ACK from P3 (lặp)
+[SYSTEM] Tx 104 Committed Cleanly (sau khi coordinator khôi phục).
+
+═══ KỊCH BẢN 1 — P3 LOCK CONFLICT → GLOBAL_ABORT (Tx 101) ═══
+
+  ── Kết quả demo1_abort: quyết định = GLOBAL_ABORT | ACK = [1, 2, 3] | PASS = True | trace: demo\demo1_abort\trace.txt
+
+═══ KỊCH BẢN 2 — CẢ BA BỎ PHIẾU COMMIT (Tx 102) ═══
+
+  ── Kết quả demo2_commit: quyết định = GLOBAL_COMMIT | ACK = [1, 2, 3] | PASS = True | trace: demo\demo2_commit\trace.txt
+
+═══ KỊCH BẢN 3 — P2 CHẾT SAU KHI BỎ PHIẾU, REBOOT & PHỤC HỒI (Tx 103) ═══
+  → Đã thấy P2 crash trong trace: True
+  → Khởi động lại P2 (cùng cổng, cùng file WAL)…
+
+  ── Kết quả demo3_participant_reboot: quyết định = GLOBAL_COMMIT | ACK = [1, 2, 3] | PASS = True | trace: demo\demo3_participant_reboot\trace.txt
+
+═══ KỊCH BẢN 4 — COORDINATOR CHẾT SAU KHI GHI QUYẾT ĐỊNH (Tx 104) ═══
+  → Coordinator đã chết như kịch bản, mã thoát = 1
+  → Khởi động lại coordinator (không bật tiêm lỗi) → phải đọc WAL và gửi lại quyết định…
+  → WAL coordinator: COMPLETE | participant đã áp dụng quyết định: [1, 2, 3]
+
+  ── Kết quả demo4_coordinator_recovery: quyết định = GLOBAL_COMMIT | ACK = [1, 2, 3] | PASS = True | trace: demo\demo4_coordinator_recovery\trace.txt
+
+  Đã ghi demo/results.json: 4/4 kịch bản PASS

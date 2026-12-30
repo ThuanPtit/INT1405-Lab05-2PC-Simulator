@@ -1,0 +1,3 @@
+{"ts": 1798630542.1566, "node": "COORD", "tx": 101, "state": "START_2PC"}
+{"ts": 1798630542.2099, "node": "COORD", "tx": 101, "state": "GLOBAL_ABORT", "reason": "vote_abort"}
+{"ts": 1798630542.2238, "node": "COORD", "tx": 101, "state": "COMPLETE"}

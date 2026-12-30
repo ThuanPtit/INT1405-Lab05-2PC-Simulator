@@ -1,0 +1,4 @@
+[P1] Server đang lắng nghe tại 127.0.0.1:5590 (WAL: participant1.wal)
+[P1] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[P1] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[P1] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK

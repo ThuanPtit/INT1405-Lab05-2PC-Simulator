@@ -1,0 +1,147 @@
+{
+  "scenarios": [
+    {
+      "index": 0,
+      "name": "demo1_abort",
+      "title": "P3 lock conflict → abort",
+      "tx": 101,
+      "expected_decision": "GLOBAL_ABORT",
+      "decision": "GLOBAL_ABORT",
+      "acks": [
+        1,
+        2,
+        3
+      ],
+      "missing_acks": [],
+      "phase1_vote_ms": 54.0,
+      "phase2_decision_ack_ms": 16.4,
+      "total_ms": 70.3,
+      "error": null,
+      "wal_states": {
+        "coordinator": {
+          "101": "COMPLETE"
+        },
+        "participant1": {
+          "101": "ABORT"
+        },
+        "participant2": {
+          "101": "ABORT"
+        },
+        "participant3": {
+          "101": "ABORT"
+        }
+      },
+      "trace_file": "demo\\demo1_abort\\trace.txt",
+      "pass": true
+    },
+    {
+      "index": 1,
+      "name": "demo2_commit",
+      "title": "Ba phiếu commit → commit",
+      "tx": 102,
+      "expected_decision": "GLOBAL_COMMIT",
+      "decision": "GLOBAL_COMMIT",
+      "acks": [
+        1,
+        2,
+        3
+      ],
+      "missing_acks": [],
+      "phase1_vote_ms": 73.8,
+      "phase2_decision_ack_ms": 17.8,
+      "total_ms": 91.6,
+      "error": null,
+      "wal_states": {
+        "coordinator": {
+          "102": "COMPLETE"
+        },
+        "participant1": {
+          "102": "COMMIT"
+        },
+        "participant2": {
+          "102": "COMMIT"
+        },
+        "participant3": {
+          "102": "COMMIT"
+        }
+      },
+      "trace_file": "demo\\demo2_commit\\trace.txt",
+      "pass": true
+    },
+    {
+      "index": 2,
+      "name": "demo3_participant_reboot",
+      "title": "Participant crash + WAL recovery",
+      "tx": 103,
+      "expected_decision": "GLOBAL_COMMIT",
+      "decision": "GLOBAL_COMMIT",
+      "acks": [
+        1,
+        2,
+        3
+      ],
+      "missing_acks": [],
+      "phase1_vote_ms": 60.2,
+      "phase2_decision_ack_ms": 1542.8,
+      "total_ms": 1602.9,
+      "error": null,
+      "wal_states": {
+        "coordinator": {
+          "103": "COMPLETE"
+        },
+        "participant1": {
+          "103": "COMMIT"
+        },
+        "participant2": {
+          "103": "COMMIT"
+        },
+        "participant3": {
+          "103": "COMMIT"
+        }
+      },
+      "trace_file": "demo\\demo3_participant_reboot\\trace.txt",
+      "pass": true,
+      "crash_observed": true,
+      "recovery_line": true,
+      "query_line": true
+    },
+    {
+      "index": 3,
+      "name": "demo4_coordinator_recovery",
+      "title": "Coordinator crash + log recovery",
+      "tx": 104,
+      "expected_decision": "GLOBAL_COMMIT",
+      "decision": "GLOBAL_COMMIT",
+      "acks": [
+        1,
+        2,
+        3
+      ],
+      "missing_acks": null,
+      "phase1_vote_ms": null,
+      "phase2_decision_ack_ms": null,
+      "total_ms": null,
+      "error": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host",
+      "wal_states": {
+        "coordinator": {
+          "104": "COMPLETE"
+        },
+        "participant1": {
+          "104": "COMMIT"
+        },
+        "participant2": {
+          "104": "COMMIT"
+        },
+        "participant3": {
+          "104": "COMMIT"
+        }
+      },
+      "trace_file": "demo\\demo4_coordinator_recovery\\trace.txt",
+      "pass": true,
+      "coordinator_exit_code": 1,
+      "recovery_completed": true
+    }
+  ],
+  "passed": 4,
+  "total": 4
+}

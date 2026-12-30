@@ -1,0 +1,2 @@
+{"ts": 1798629943.4612, "node": "P3", "tx": 201, "state": "VOTE_ABORT", "reason": "lock_conflict"}
+{"ts": 1798629943.4761, "node": "P3", "tx": 201, "state": "ABORT", "reason": "global_abort"}

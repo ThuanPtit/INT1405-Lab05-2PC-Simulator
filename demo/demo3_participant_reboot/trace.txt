@@ -1,0 +1,40 @@
+[P1] Server đang lắng nghe tại 127.0.0.1:5220 (WAL: participant1.wal)
+[P2] Server đang lắng nghe tại 127.0.0.1:5221 (WAL: participant2.wal)
+[P3] Server đang lắng nghe tại 127.0.0.1:5222 (WAL: participant3.wal)
+[COORD] Server lắng nghe client tại 127.0.0.1:5120
+[COORD] Tx 103 Started >> Log START_2PC
+[COORD] Đã kết nối tới P1 tại 127.0.0.1:5220
+[COORD] Đã kết nối tới P2 tại 127.0.0.1:5221
+[COORD] Đã kết nối tới P3 tại 127.0.0.1:5222
+[COORD] Multicast VOTE_REQUEST
+[P3] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P3
+[P2] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[P1] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P2
+[COORD] Recv VOTE_COMMIT from P1
+[P2] *** MÔ PHỎNG CRASH sau VOTE_COMMIT (Tx 103) — tiến trình thoát đột ngột ***
+[COORD] Recv VOTE_COMMIT from tất cả -> Log GLOBAL_COMMIT
+[COORD] Multicast GLOBAL_COMMIT
+[COORD] Mất kết nối tới P2
+[P1] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[COORD] Recv ACK from P1
+[P2] RECOVERY: Tx 103 in-doubt (đã VOTE_COMMIT, chưa có quyết định) → sẽ hỏi lại coordinator
+[P2] Server đang lắng nghe tại 127.0.0.1:5221 (WAL: participant2.wal)
+[P2] Tx 103 in-doubt → gửi QUERY_DECISION hỏi coordinator
+[COORD] Kết nối lại P2 thành công
+[P2] Tx 103 in-doubt → gửi QUERY_DECISION hỏi coordinator
+[COORD] P2 hỏi lại quyết định Tx 103 → trả lời GLOBAL_COMMIT
+[COORD] Gửi lại GLOBAL_COMMIT cho P2 (chưa nhận ACK)
+[P3] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[P2] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[COORD] Gửi lại GLOBAL_COMMIT cho P3 (chưa nhận ACK)
+[P3] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
+[COORD] Recv ACK from P3
+[P2] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
+[COORD] Recv ACK from P2
+[P2] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
+[COORD] Recv ACK from P3 (lặp)
+[COORD] Recv ACK from P2 (lặp)
+[COORD] Recv ACK from P2 (lặp)
+[SYSTEM] Tx 103 Committed Cleanly.

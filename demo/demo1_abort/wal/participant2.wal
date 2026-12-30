@@ -1,0 +1,2 @@
+{"ts": 1798630542.198, "node": "P2", "tx": 101, "state": "VOTE_COMMIT"}
+{"ts": 1798630542.214, "node": "P2", "tx": 101, "state": "ABORT", "reason": "global_abort"}

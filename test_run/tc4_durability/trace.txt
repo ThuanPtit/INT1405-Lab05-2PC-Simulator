@@ -1,0 +1,24 @@
+[P1] Server đang lắng nghe tại 127.0.0.1:5530 (WAL: participant1.wal)
+[P2] Server đang lắng nghe tại 127.0.0.1:5531 (WAL: participant2.wal)
+[P3] Server đang lắng nghe tại 127.0.0.1:5532 (WAL: participant3.wal)
+[COORD] Server lắng nghe client tại 127.0.0.1:5430
+[COORD] Tx 204 Started >> Log START_2PC
+[COORD] Đã kết nối tới P1 tại 127.0.0.1:5530
+[COORD] Đã kết nối tới P2 tại 127.0.0.1:5531
+[COORD] Đã kết nối tới P3 tại 127.0.0.1:5532
+[COORD] Multicast VOTE_REQUEST
+[P1] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[P3] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[P2] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P1
+[COORD] Recv VOTE_COMMIT from P3
+[COORD] Recv VOTE_COMMIT from P2
+[P2] *** MÔ PHỎNG CRASH sau VOTE_COMMIT (Tx 204) — tiến trình thoát đột ngột ***
+[COORD] Recv VOTE_COMMIT from tất cả -> Log GLOBAL_COMMIT
+[COORD] Multicast GLOBAL_COMMIT
+[COORD] Mất kết nối tới P2
+[P1] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[COORD] Recv ACK from P1
+[P3] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[COORD] Recv ACK from P3
+[SYSTEM] Tx 204 kết thúc với cảnh báo: thiếu ACK từ [2]
