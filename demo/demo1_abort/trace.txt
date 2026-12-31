@@ -7,18 +7,21 @@
 [COORD] Đã kết nối tới P2 tại 127.0.0.1:5201
 [COORD] Đã kết nối tới P3 tại 127.0.0.1:5202
 [COORD] Multicast VOTE_REQUEST
-[P1] Log VOTE_COMMIT -> Reply VOTE_COMMIT
-[COORD] Recv VOTE_COMMIT from P1
-[P3] Lock Conflict! -> Log VOTE_ABORT -> Reply VOTE_ABORT
-[COORD] Recv VOTE_ABORT from P3 (lock conflict)
 [P2] Log VOTE_COMMIT -> Reply VOTE_COMMIT
 [COORD] Recv VOTE_COMMIT from P2
+[P3] Lock Conflict! -> Log VOTE_ABORT -> Reply VOTE_ABORT
+[COORD] Recv VOTE_ABORT from P3 (lock conflict)
+[P1] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P1
 [COORD] Recv VOTE_ABORT from P3 -> Log GLOBAL_ABORT
 [COORD] Multicast GLOBAL_ABORT
 [P1] Recv GLOBAL_ABORT -> Rollback -> Reply ACK
 [P3] Recv GLOBAL_ABORT -> Rollback -> Reply ACK
-[P2] Recv GLOBAL_ABORT -> Rollback -> Reply ACK
 [COORD] Recv ACK from P1
 [COORD] Recv ACK from P3
+[COORD] Gửi lại GLOBAL_ABORT cho P2 (chưa nhận ACK)
+[P2] Recv GLOBAL_ABORT -> Rollback -> Reply ACK
+[P2] Recv GLOBAL_ABORT (lặp) -> đã ở trạng thái ABORT -> Reply ACK
 [COORD] Recv ACK from P2
+[COORD] Recv ACK from P2 (lặp)
 [SYSTEM] Tx 101 Aborted Cleanly.

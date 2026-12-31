@@ -1,3 +1,3 @@
-{"ts": 1798629943.3989, "node": "COORD", "tx": 201, "state": "START_2PC"}
-{"ts": 1798629943.4713, "node": "COORD", "tx": 201, "state": "GLOBAL_ABORT", "reason": "vote_abort"}
-{"ts": 1798629943.4868, "node": "COORD", "tx": 201, "state": "COMPLETE"}
+{"ts": 1798696014.3892, "node": "COORD", "tx": 201, "state": "START_2PC"}
+{"ts": 1798696014.4585, "node": "COORD", "tx": 201, "state": "GLOBAL_ABORT", "reason": "vote_abort"}
+{"ts": 1798696014.4914, "node": "COORD", "tx": 201, "state": "COMPLETE"}

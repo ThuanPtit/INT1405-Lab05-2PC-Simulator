@@ -8,10 +8,10 @@
 [COORD] Đã kết nối tới P3 tại 127.0.0.1:5232
 [COORD] Multicast VOTE_REQUEST
 [P1] Log VOTE_COMMIT -> Reply VOTE_COMMIT
-[COORD] Recv VOTE_COMMIT from P1
 [P3] Log VOTE_COMMIT -> Reply VOTE_COMMIT
-[COORD] Recv VOTE_COMMIT from P3
 [P2] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P1
+[COORD] Recv VOTE_COMMIT from P3
 [COORD] Recv VOTE_COMMIT from P2
 [COORD] Recv VOTE_COMMIT from tất cả -> Log GLOBAL_COMMIT
 [COORD] *** MÔ PHỎNG CRASH sau khi ghi GLOBAL_COMMIT vào WAL, TRƯỚC khi multicast ***
@@ -23,19 +23,25 @@
 [COORD] P1 hỏi lại quyết định Tx 104 → trả lời GLOBAL_COMMIT
 [P1] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
 [P1] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
-[COORD] Kết nối lại P2 thành công
 [COORD] Recv ACK from P1
+[COORD] Recv ACK from P1 (lặp)
+[COORD] Kết nối lại P2 thành công
+[COORD] P2 hỏi lại quyết định Tx 104 → trả lời GLOBAL_COMMIT
 [COORD] Kết nối lại P3 thành công
 [P3] Tx 104 in-doubt → gửi QUERY_DECISION hỏi coordinator
-[P2] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
-[COORD] Recv ACK from P1 (lặp)
-[COORD] P2 hỏi lại quyết định Tx 104 → trả lời GLOBAL_COMMIT
-[P3] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
 [COORD] P3 hỏi lại quyết định Tx 104 → trả lời GLOBAL_COMMIT
+[P3] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[COORD] Gửi lại GLOBAL_COMMIT cho P2 (chưa nhận ACK)
+[COORD] Gửi lại GLOBAL_COMMIT cho P3 (chưa nhận ACK)
+[P2] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[COORD] Recv ACK from P3
+[COORD] Recv ACK from P2
 [P3] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
 [P2] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
-[COORD] Recv ACK from P2
-[COORD] Recv ACK from P3
-[COORD] Recv ACK from P2 (lặp)
-[COORD] Recv ACK from P3 (lặp)
 [SYSTEM] Tx 104 Committed Cleanly (sau khi coordinator khôi phục).
+[COORD] Recv ACK from P3 (lặp)
+[COORD] Recv ACK from P2 (lặp)
+[P2] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
+[COORD] Recv ACK from P2 (lặp)
+[P3] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
+[COORD] Recv ACK from P3 (lặp)

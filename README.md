@@ -135,3 +135,31 @@ Cờ tiêm lỗi: `participant.py --conflict-tx <tx>` (gây Lock Conflict → `V
 | `demo\results.json` không có                 | Chạy `python run_demo.py` từ đúng thư mục `lab5_2pc_simulator` |
 | Còn file `demo/` cũ                          | Chạy lại `run_demo.py` sẽ ghi đè kết quả mới                   |
 | Console lỗi font tiếng Việt                  | `chcp 65001`                                                   |
+
+## 11. Kết quả thực thi và ảnh chụp màn hình
+
+Chương trình đã chạy thật trên máy (Python 3.11, Windows 11), ảnh chụp nằm trong `screenshots/`:
+
+| Ảnh | Chạy lệnh gì | Kết quả thấy trong ảnh | File sinh ra |
+| --- | --- | --- | --- |
+| `screenshots/demoLab5.png` | `python run_demo.py` (terminal trong VS Code) | Cuối **demo4_coordinator_recovery**: `[COORD] P2 hỏi lại quyết định Tx 104 -> GLOBAL_COMMIT`, `[P2] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK`, `[SYSTEM] Tx 104 Committed Cleanly (sau khi coordinator khôi phục).`; dòng kết quả **`Kết quả demo4_coordinator_recovery: quyết định = GLOBAL_COMMIT | ACK = [1, 2, 3] | PASS = True`** và **`Đã ghi ...\demo\results.json: 4/4 kịch bản PASS`** | `demo/results.json`, `demo/demo1_abort/`, `demo/demo2_commit/`, `demo/demo3_participant_reboot/`, `demo/demo4_coordinator_recovery/` (mỗi thư mục có `trace.txt` + WAL) |
+| `screenshots/demo-results.png` | `python run_demo.py | Select-Object -Last 18` (chụp bổ sung trong console riêng) | 18 dòng cuối: 4 dòng `Kết quả demo1_abort / demo2_commit / demo3_participant_reboot / demo4_coordinator_recovery | quyết định = ... | PASS = True` và `Đã ghi demo/results.json: 4/4 kịch bản PASS` | (dùng lại file của lần chạy trên) |
+| `screenshots/test-scenario.png` | `python test_scenario.py | Select-Object -Last 15` | Các dòng `PASS` của bộ 32 ca, kết thúc **`KẾT QUẢ: 32/32 ca PASS`** | `test_run/` (WAL + trace của bộ test) |
+
+- `trace_output.log`: log console của lần chạy `run_demo.py`.
+- `demo/results.json`: tổng hợp 4 kịch bản (quyết định, danh sách ACK, PASS/FAIL, đường dẫn trace).
+- `demo/demo*/wal/*.wal`: Write-Ahead Log thật của coordinator và participant; `demo/demo*/trace.txt`: trace từng kịch bản (demo3 có các dòng `CRASH`, `RECOVERY`, `QUERY_DECISION`, `GLOBAL_COMMIT`).
+
+## 12. Dữ liệu mẫu, file sinh ra và kết quả kiểm tra
+
+Đã chạy lại khi hoàn thiện: `python test_scenario.py` → **`KẾT QUẢ: 32/32 ca PASS`**. `python run_demo.py` đã chạy trước đó → **`4/4 kịch bản PASS`** (log `demo/results.json`, ảnh `screenshots/demoLab5.png`).
+
+| File / thư mục | Dữ liệu mẫu | Sinh ra khi chạy | Có trên GitHub |
+| --- | --- | --- | --- |
+| `run_demo.py` | 4 kịch bản mẫu: `demo1_abort` (P3 vote ABORT), `demo2_commit` (cả 3 commit), `demo3_participant_reboot` (P3 chết rồi khởi động lại, hỏi lại coordinator), `demo4_coordinator_recovery` (coordinator chết sau khi commit, participant P2 hỏi lại quyết định) | Tự chạy 4 tiến trình socket (coordinator + 3 participant), ghi `demo/results.json` và từng thư mục `demo/demo1..4/{trace.txt, wal/*.wal}` | Có |
+| `test_scenario.py` | 32 ca kiểm thử gồm các trường hợp thường + biên (ABORT, commit, mất ACK, idempotent, presumed abort, WAL hỏng...) | Ghi `test_run/tc*/{trace.txt, wal}` | Có |
+| `harness.py`, `net.py`, `coordinator.py`, `participant.py`, `client.py`, `wal.py` | — | Chạy thật qua TCP socket, WAL ghi xuống đĩa | Có |
+| `spec_baocao.json`, `build_report_spec.py` | **File dữ liệu mẫu** để dựng báo cáo Word (`BaoCao_2PC_Simulator.docx`) từ bảng + sơ đồ | `build_report_spec.py` sinh lại `spec_baocao.json` và file `.docx` | `spec_baocao.json` có; `.docx.tmp` bị `.gitignore` |
+| `trace_output.log`, `demo/results.json`, `demo/`, `test_run/` | — | Kết quả các lần chạy thật | Có |
+
+Muốn xem kết quả mẫu: mở `demo/results.json` (4 kịch bản) hoặc `test_run/` (WAL + trace của 32 ca).

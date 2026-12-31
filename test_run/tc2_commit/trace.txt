@@ -8,26 +8,23 @@
 [COORD] Đã kết nối tới P3 tại 127.0.0.1:5522
 [COORD] Multicast VOTE_REQUEST
 [P1] Log VOTE_COMMIT -> Reply VOTE_COMMIT
-[P3] Log VOTE_COMMIT -> Reply VOTE_COMMIT
-[P2] Log VOTE_COMMIT -> Reply VOTE_COMMIT
 [COORD] Recv VOTE_COMMIT from P1
-[COORD] Recv VOTE_COMMIT from P3
+[P2] Log VOTE_COMMIT -> Reply VOTE_COMMIT
 [COORD] Recv VOTE_COMMIT from P2
+[P3] Log VOTE_COMMIT -> Reply VOTE_COMMIT
+[COORD] Recv VOTE_COMMIT from P3
 [COORD] Recv VOTE_COMMIT from tất cả -> Log GLOBAL_COMMIT
 [COORD] Multicast GLOBAL_COMMIT
 [P1] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
 [COORD] Recv ACK from P1
-[COORD] Gửi lại GLOBAL_COMMIT cho P2 (chưa nhận ACK)
-[COORD] Gửi lại GLOBAL_COMMIT cho P3 (chưa nhận ACK)
 [P2] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
 [P2] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
-[P3] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
-[P3] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
-[COORD] Recv ACK from P2
-[COORD] Recv ACK from P2 (lặp)
-[COORD] Recv ACK from P3
-[COORD] Recv ACK from P3 (lặp)
+[COORD] Gửi lại GLOBAL_COMMIT cho P2 (chưa nhận ACK)
 [COORD] Gửi lại GLOBAL_COMMIT cho P3 (chưa nhận ACK)
+[P3] Recv GLOBAL_COMMIT -> Write COMMIT to WAL -> Reply ACK
+[COORD] Recv ACK from P2
+[COORD] Recv ACK from P3
+[COORD] Recv ACK from P2 (lặp)
 [P3] Recv GLOBAL_COMMIT (lặp) -> đã ở trạng thái COMMIT -> Reply ACK
-[COORD] Recv ACK from P3 (lặp)
 [SYSTEM] Tx 202 Committed Cleanly.
+[COORD] Recv ACK from P3 (lặp)

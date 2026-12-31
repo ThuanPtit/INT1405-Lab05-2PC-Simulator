@@ -13,9 +13,9 @@
         3
       ],
       "missing_acks": [],
-      "phase1_vote_ms": 54.0,
-      "phase2_decision_ack_ms": 16.4,
-      "total_ms": 70.3,
+      "phase1_vote_ms": 104.0,
+      "phase2_decision_ack_ms": 32.4,
+      "total_ms": 136.4,
       "error": null,
       "wal_states": {
         "coordinator": {
@@ -47,9 +47,9 @@
         3
       ],
       "missing_acks": [],
-      "phase1_vote_ms": 73.8,
-      "phase2_decision_ack_ms": 17.8,
-      "total_ms": 91.6,
+      "phase1_vote_ms": 92.3,
+      "phase2_decision_ack_ms": 30.4,
+      "total_ms": 122.8,
       "error": null,
       "wal_states": {
         "coordinator": {
@@ -81,9 +81,9 @@
         3
       ],
       "missing_acks": [],
-      "phase1_vote_ms": 60.2,
-      "phase2_decision_ack_ms": 1542.8,
-      "total_ms": 1602.9,
+      "phase1_vote_ms": 134.5,
+      "phase2_decision_ack_ms": 1581.1,
+      "total_ms": 1715.6,
       "error": null,
       "wal_states": {
         "coordinator": {
